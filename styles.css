@@ -159,9 +159,9 @@ html, body {
   box-shadow: 0 0 10px rgba(209, 98, 78, 0.35);
 }
 
-/* Menu Mobile / Tablet */
+/* Menu Lateral (Desktop, Tablet & Mobile) */
 .menu-toggle {
-  display: none;
+  display: inline-flex;
 }
 
 .mobile-drawer {
