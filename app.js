@@ -574,15 +574,42 @@
   }
 
   if (seriesAddForm) {
-    seriesAddForm.addEventListener('submit', (e) => {
+    seriesAddForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const src = pendingUploadedDataUrl || (newImgSrc ? newImgSrc.value.trim() : '');
+      let src = pendingUploadedDataUrl || (newImgSrc ? newImgSrc.value.trim() : '');
       const title = newImgTitle ? newImgTitle.value.trim() : '';
       const caption = newImgCaption ? newImgCaption.value.trim() : '';
       if (!src) {
         showToast('Escolha um ficheiro ou indique o caminho da imagem');
         return;
       }
+
+      const submitBtn = seriesAddForm.querySelector('button[type="submit"]');
+      if (pendingUploadedDataUrl) {
+        if (submitBtn) submitBtn.disabled = true;
+        showToast('A enviar para o Cloudinary...');
+        try {
+          const res = await fetch('/api/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ file: pendingUploadedDataUrl })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.url) {
+              src = data.url;
+              showToast('Imagem enviada para o Cloudinary');
+            }
+          } else {
+            showToast('Guardada localmente (API disponível na Vercel)');
+          }
+        } catch {
+          showToast('Guardada localmente (API disponível na Vercel)');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      }
+
       seriesItems.push({ src, title: title || 'Nova Imagem', caption, pos: 'center center' });
       fanActive = seriesItems.length - 1;
       pendingUploadedDataUrl = '';
@@ -590,7 +617,9 @@
       saveSeries();
       renderFanDeck();
       renderEditorList();
-      showToast('Imagem adicionada à série');
+      if (!src.includes('res.cloudinary.com')) {
+        showToast('Imagem adicionada à série');
+      }
     });
   }
 
