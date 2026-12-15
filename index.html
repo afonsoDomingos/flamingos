@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flamingos: Imigrantes do Dia - Chonga Pessana × DUA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cabeçalho Minimalista -->
+  <header class="navbar" aria-label="Navegação principal">
+    <a href="#pagina-1" class="navbar__logo" data-goto="1">CHONGA PESSANA <span class="logo-sep">×</span> DUA</a>
+
+    <nav class="navbar__links" aria-label="Páginas do playbook">
+      <button type="button" class="nav-link is-active" data-goto="1">Capa</button>
+      <button type="button" class="nav-link" data-goto="2">Conceito</button>
+      <button type="button" class="nav-link" data-goto="3">Galeria</button>
+      <button type="button" class="nav-link" data-goto="4">Série</button>
+      <button type="button" class="nav-link" data-goto="5">Escultura</button>
+      <button type="button" class="nav-link" data-goto="6">Horizonte</button>
+      <button type="button" class="nav-link" data-goto="7">Espaço</button>
+      <button type="button" class="nav-link" data-goto="8">Coloração</button>
+      <button type="button" class="nav-link" data-goto="9">Percurso</button>
+      <button type="button" class="nav-link" data-goto="10">Biografia</button>
+      <button type="button" class="nav-link" data-goto="11">Filme</button>
+      <button type="button" class="nav-link" data-goto="12">Feedbacks</button>
+      <button type="button" class="nav-link" data-goto="13">Montagem</button>
+      <button type="button" class="nav-link" data-goto="14">Agradecimentos</button>
+    </nav>
+
+    <div class="navbar__tools">
+      <span id="pageCounterTop" class="counter-pill">01 / 14</span>
+      <button id="btnPrint" type="button" class="icon-btn" title="Exportar PDF" aria-label="Exportar PDF">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+      <button id="menuToggle" type="button" class="icon-btn menu-toggle" aria-label="Abrir menu de páginas" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+
+    <div class="nav-progress" aria-hidden="true">
+      <div class="nav-progress__bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile / Tablet -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" id="drawerBackdrop"></div>
+    <nav class="mobile-drawer__panel" aria-label="Navegação móvel">
+      <div class="mobile-drawer__head">
+        <span>Páginas do Playbook</span>
+        <button id="drawerClose" type="button" class="icon-btn" aria-label="Fechar menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer__links" id="mobileDrawerLinks"></div>
+    </nav>
+  </div>
+
+  <!-- Palco Página por Página -->
+  <main class="stage" id="stage">
+    <!-- Setas Laterais Flutuantes (< e >) -->
+    <button id="arrowPrev" class="side-arrow side-arrow--left" type="button" aria-label="Página anterior">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button id="arrowNext" class="side-arrow side-arrow--right" type="button" aria-label="Próxima página">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <!-- ==================== PÁGINA 1: CAPA (ACTO I) ==================== -->
+    <section class="slide is-active" data-page="1" data-title="Capa">
+      <div class="slide-photo-bg">
+        <img src="flamingos.jpeg" alt="Instalação Flamingos: Imigrantes do Dia" />
+        <div class="photo-scrim"></div>
+      </div>
+
+      <div class="slide-center slide-center--top">
+        <span class="page-kicker page-kicker--light">ACTO I · EXPOSIÇÃO DIGITAL · CHONGA PESSANA × DUA</span>
+        <h1 class="hero-title hero-title--light">Flamingos</h1>
+        <p class="hero-sub hero-sub--light">Imigrantes do Dia · Inhambane - Cidade de Maxixe (Ponte Cais)</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn--accent" data-next>Iniciar Travessia</button>
+          <button type="button" class="btn btn--white" data-goto="3">Ver Galeria de Maxixe</button>
+        </div>
+      </div>
+
+      <div class="bottom-tags">
+        <a class="tag-pill tag-pill--logo" href="https://dua.2lados.pt/" target="_blank" rel="noopener noreferrer" aria-label="Parceria DUA">
+          <span class="tag-logo-badge tag-logo-badge--dua"><img src="assets/logo-dua.jpg" alt="DUA 3.0" /></span>
+          <span>Parceria DUA</span>
+        </a>
+        <span class="tag-pill"><i style="background:#DE9960"></i>Cidade de Maxixe</span>
+        <a class="tag-pill tag-pill--logo" href="https://www.wehosthere.com" target="_blank" rel="noopener noreferrer" aria-label="Apoio WeHosThere">
+          <span class="tag-logo-badge"><img src="assets/Logotipo%20de%20Nuvem%20WeHosThere.png" alt="WeHosThere" /></span>
+          <span>Apoio WeHosThere</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 2: CONCEITO ==================== -->
+    <section class="slide slide--light" data-page="2" data-title="Conceito">
+      <div class="slide-clean">
+        <div class="clean-header">
+          <span class="page-kicker">02 · CONCEITO</span>
+          <h2 class="hero-title">Imigrantes do Dia</h2>
+          <p class="hero-sub">Durante a jornada migratória, os flamingos percorrem longas distâncias em busca de locais para reprodução e alimentação - revelando a conexão entre natureza, liberdade e sobrevivência.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn--dark" data-next>Ver Galeria</button>
+            <button type="button" class="btn btn--outline" data-prev>Página Anterior</button>
+          </div>
+        </div>
+
+        <div class="clean-media-wide">
+          <img src="assets/maxixe-silhueta.jpg" alt="Flamingo em silhueta nas águas calmas da Cidade de Maxixe com barco ao fundo" />
+        </div>
+
+        <div class="trio-row">
+          <div class="mini-stat"><strong>Adaptação</strong><span>Desafios naturais e resistência</span></div>
+          <div class="mini-stat"><strong>Zonas Húmidas</strong><span>Águas calmas e paisagens costeiras</span></div>
+          <div class="mini-stat"><strong>Preservação</strong><span>Ecossistemas que acolhem o bando</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 3: GALERIA DE CAMPO (MAXIXE) ==================== -->
+    <section class="slide slide--warm" data-page="3" data-title="Galeria">
+      <div class="slide-clean slide-clean--wide">
+        <div class="clean-header">
+          <span class="page-kicker">03 · ACTO II · STILLS DE CAMPO</span>
+          <h2 class="hero-title">Galeria - Cidade de Maxixe</h2>
+          <p class="hero-sub">Registos reais em Inhambane: da quietude do amanhecer ao voo junto à Ponte Cais.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-card--featured">
+            <div class="gallery-frame">
+              <img src="assets/maxixe-ponte-cais.jpg" alt="Flamingos em frente à Ponte Cais em Maxixe com canoa e ave em voo" />
+            </div>
+            <figcaption><strong>Ponte Cais</strong><span>Bando em voo, barqueiro e horizonte urbano</span></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="assets/maxixe-palmeiras.jpg" alt="Flamingos na margem arenosa em frente às palmeiras de Maxixe" />
+            </div>
+            <figcaption><strong>Margem das Palmeiras</strong><span>Alimentação em águas rasas na costa</span></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="assets/maxixe-silhueta.jpg" alt="Flamingo solitário em contraluz com embarcação ao fundo" />
+            </div>
+            <figcaption><strong>Contraluz na Lagoa</strong><span>Encontro silencioso entre ave e canoa</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn--dark" data-next>Explorar Série em Leque</button>
+          <button type="button" class="btn btn--outline" data-prev>Página Anterior</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 4: SÉRIE EM LEQUE 3D (EDITÁVEL) ==================== -->
+    <section class="slide slide--dark" data-page="4" data-title="Série">
+      <div class="fan-stage-wrap">
+        <div class="clean-header fan-header">
+          <span class="page-kicker page-kicker--light">04 · SÉRIE VISUAL · ACERVO EDITÁVEL</span>
+          <h2 class="hero-title hero-title--light">Leque de Flamingos</h2>
+          <p class="hero-sub hero-sub--light">Clique em qualquer cartão para trazer ao centro. Pode adicionar, editar e reorganizar fotos a qualquer momento.</p>
+        </div>
+
+        <div class="fan-viewport" aria-label="Galeria em leque de fotografias">
+          <div class="fan-deck" id="fanDeck"></div>
+        </div>
+
+        <div class="fan-meta">
+          <div class="fan-controls">
+            <button type="button" class="fan-nav-btn" id="fanPrev" aria-label="Imagem anterior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="fan-caption-box">
+              <strong id="fanTitle">Flamingos</strong>
+              <span id="fanCaption"></span>
+            </div>
+            <button type="button" class="fan-nav-btn" id="fanNext" aria-label="Próxima imagem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <div class="fan-actions">
+            <span class="fan-count" id="fanCount">01 / 07</span>
+            <button type="button" class="btn-edit-series" id="openSeriesEditor">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Editar Série
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 5: ESCULTURA CENTRAL ==================== -->
+    <section class="slide" data-page="5" data-title="Escultura Central">
+      <div class="slide-photo-bg">
+        <img src="flamingos.jpeg" alt="Flamingo escultórico central de tranças e tecidos" class="focus-sculpture" />
+        <div class="photo-scrim photo-scrim--strong"></div>
+      </div>
+
+      <div class="slide-center slide-center--top">
+        <span class="page-kicker page-kicker--light">05 · OBRA CENTRAL</span>
+        <h2 class="hero-title hero-title--light">O Flamingo em Tranças</h2>
+        <p class="hero-sub hero-sub--light">Asas abertas em panos rosa-salmão e marfim, sustentadas por tranças negras que ligam o teto ao chão.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn--accent" data-next>Ver Horizonte</button>
+          <button type="button" class="btn btn--white" data-prev>Página Anterior</button>
+        </div>
+      </div>
+
+      <div class="bottom-tags">
+        <span class="tag-pill"><i style="background:#080100"></i>Tranças Negras</span>
+        <span class="tag-pill"><i style="background:#D1624E"></i>Rosa Flamingo</span>
+        <span class="tag-pill"><i style="background:#E3D6C6"></i>Marfim Têxtil</span>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 6: HORIZONTE PROJETADO ==================== -->
+    <section class="slide" data-page="6" data-title="Horizonte">
+      <div class="slide-photo-bg">
+        <img src="assets/maxixe-ponte-cais.jpg" alt="Projeção panorâmica da Ponte Cais com flamingos e embarcação em Maxixe" class="focus-ponte" />
+        <div class="photo-scrim"></div>
+      </div>
+
+      <div class="slide-center slide-center--top">
+        <span class="page-kicker page-kicker--light">06 · PROJEÇÃO</span>
+        <h2 class="hero-title hero-title--light">Lagoa, Bando &amp; Canoa</h2>
+        <p class="hero-sub hero-sub--light">A imagem da Ponte Cais abre um horizonte vivo que conecta fotografia documental e experiência expositiva.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn--accent" data-next>Ver Planta da Sala</button>
+          <button type="button" class="btn btn--white" data-prev>Página Anterior</button>
+        </div>
+      </div>
+
+      <div class="bottom-tags">
+        <span class="tag-pill"><i style="background:#DE9960"></i>Sol Âmbar #DE9960</span>
+        <span class="tag-pill"><i style="background:#6B6F7B"></i>Lagoa Ardósia #6B6F7B</span>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 7: ARQUITETURA DA SALA ==================== -->
+    <section class="slide slide--light" data-page="7" data-title="Espaço">
+      <div class="slide-clean">
+        <div class="clean-header">
+          <span class="page-kicker">07 · ARQUITETURA EXPOSITIVA</span>
+          <h2 class="hero-title">Desenho da Sala</h2>
+          <p class="hero-sub">Clique em qualquer zona da planta para ver como o espaço físico e digital organiza a exposição.</p>
+        </div>
+
+        <div class="plan-card">
+          <svg viewBox="0 0 760 320" class="clean-svg" role="img" aria-label="Planta simples da exposição">
+            <rect x="30" y="20" width="700" height="280" rx="12" fill="#FAF7F4" stroke="#D7CEC6" stroke-width="2" />
+
+            <!-- Projeção -->
+            <g class="zone-node is-selected" data-zone="projection" tabindex="0">
+              <rect x="230" y="20" width="480" height="18" rx="4" fill="#DE9960" />
+              <text x="470" y="54" text-anchor="middle" class="svg-txt">PROJEÇÃO PANORÂMICA</text>
+            </g>
+
+            <!-- Trilhas -->
+            <g class="zone-node" data-zone="trails" tabindex="0">
+              <path d="M 105 245 C 190 215, 240 175, 345 160 C 440 148, 495 235, 635 225" fill="none" stroke="#8F5936" stroke-width="7" stroke-linecap="round" opacity="0.45" />
+              <path d="M 105 245 C 190 215, 240 175, 345 160 C 440 148, 495 235, 635 225" fill="none" stroke="#D1624E" stroke-width="2" stroke-dasharray="5 5" />
+              <text x="530" y="262" text-anchor="middle" class="svg-txt">TRILHAS</text>
+            </g>
+
+            <!-- Colunas -->
+            <g class="zone-node" data-zone="columns" tabindex="0">
+              <circle cx="120" cy="95" r="10" fill="#2F1306" />
+              <circle cx="170" cy="205" r="11" fill="#2F1306" />
+              <circle cx="240" cy="95" r="9" fill="#2F1306" />
+              <circle cx="485" cy="100" r="10" fill="#2F1306" />
+              <circle cx="600" cy="230" r="10" fill="#2F1306" />
+              <text x="170" y="232" text-anchor="middle" class="svg-txt">COLUNAS</text>
+            </g>
+
+            <!-- Escultura Central -->
+            <g class="zone-node" data-zone="center" tabindex="0">
+              <circle cx="365" cy="160" r="34" fill="#D1624E" fill-opacity="0.16" stroke="#D1624E" stroke-width="1.5" />
+              <circle cx="365" cy="160" r="12" fill="#D1624E" />
+              <text x="365" y="212" text-anchor="middle" class="svg-txt svg-txt--bold">FLAMINGO CENTRAL</text>
+            </g>
+
+            <!-- Entrada -->
+            <g class="zone-node" data-zone="entrance" tabindex="0">
+              <rect x="30" y="215" width="12" height="58" rx="3" fill="#080100" />
+              <text x="72" y="250" class="svg-txt">ENTRADA</text>
+            </g>
+          </svg>
+          <p id="zoneCaption" class="zone-caption"><strong>Projeção Panorâmica:</strong> Tela de fundo com a fila de flamingos e a canoa em escala humana.</p>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn--dark" data-next>Ver Coloração &amp; Som</button>
+          <button type="button" class="btn btn--outline" data-prev>Página Anterior</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 8: COLORAÇÃO, LUZ & SOM ==================== -->
+    <section class="slide slide--light" data-page="8" data-title="Coloração">
+      <div class="slide-clean">
+        <div class="clean-header">
+          <span class="page-kicker">08 · PALETA, LUZ &amp; TRILHA SONORA</span>
+          <h2 class="hero-title">Coloração &amp; Atmosfera</h2>
+          <p class="hero-sub">Tons extraídos de <code>flamingos.jpeg</code>. Clique em qualquer bloco para copiar o código.</p>
+        </div>
+
+        <div class="palette-strip">
+          <button type="button" class="color-pill" data-copy="#080100">
+            <span class="color-block" style="background:#080100"></span>
+            <strong>Obsidiana</strong><code>#080100</code>
+          </button>
+          <button type="button" class="color-pill" data-copy="#2F1306">
+            <span class="color-block" style="background:#2F1306"></span>
+            <strong>Ébano</strong><code>#2F1306</code>
+          </button>
+          <button type="button" class="color-pill" data-copy="#D1624E">
+            <span class="color-block" style="background:#D1624E"></span>
+            <strong>Rosa Flamingo</strong><code>#D1624E</code>
+          </button>
+          <button type="button" class="color-pill" data-copy="#DE9960">
+            <span class="color-block" style="background:#DE9960"></span>
+            <strong>Âmbar Solar</strong><code>#DE9960</code>
+          </button>
+          <button type="button" class="color-pill" data-copy="#E3D6C6">
+            <span class="color-block" style="background:#E3D6C6"></span>
+            <strong>Marfim</strong><code>#E3D6C6</code>
+          </button>
+          <button type="button" class="color-pill" data-copy="#6B6F7B">
+            <span class="color-block" style="background:#6B6F7B"></span>
+            <strong>Ardósia</strong><code>#6B6F7B</code>
+          </button>
+        </div>
+
+        <div class="trio-row">
+          <div class="mini-stat"><strong>Luz 2700K</strong><span>Foco quente na escultura</span></div>
+          <div class="mini-stat"><strong>Piso Polido</strong><span>Espelha o sol da projeção</span></div>
+          <div class="mini-stat"><strong>Lemon Pinto · Trompete</strong><span>Trilha sonora original &amp; água rasa</span></div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn--dark" data-next>Ver Percurso</button>
+          <button type="button" class="btn btn--outline" data-prev>Página Anterior</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 9: PERCURSO DO VISITANTE ==================== -->
+    <section class="slide slide--warm" data-page="9" data-title="Percurso">
+      <div class="slide-clean">
+        <div class="clean-header">
+          <span class="page-kicker">09 · EXPERIÊNCIA DO PÚBLICO</span>
+          <h2 class="hero-title">Percurso em 4 Tempos</h2>
+          <p class="hero-sub">Uma montagem espacial fluida - da entrada em penumbra ao encontro com o horizonte.</p>
+        </div>
+
+        <div class="steps-four">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Limiar</h3>
+            <p>Entrada suave entre colunas verticais de tranças escuras.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Encontro</h3>
+            <p>O flamingo central iluminado revela fibras, rosa e marfim.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Trilha</h3>
+            <p>O público caminha seguindo os rios de tranças pelo chão.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Horizonte</h3>
+            <p>Contemplação de Maxixe ao som do trompete de Lemon Pinto.</p>
+          </article>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn--dark" data-next>Conhecer o Artista</button>
+          <button type="button" class="btn btn--outline" data-prev>Página Anterior</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 10: BIOGRAFIA (ACTO III) ==================== -->
+    <section class="slide slide--light" data-page="10" data-title="Biografia">
+      <div class="slide-clean slide-clean--bio">
+        <div class="clean-header">
+          <span class="page-kicker">10 · ACTO III · O ARTISTA</span>
+          <h2 class="hero-title">Chonga Pessana</h2>
+          <p class="hero-sub">Artista e cinematógrafo baseado em Maputo, Moçambique.</p>
+        </div>
+
+        <div class="bio-grid">
+          <div class="bio-text">
+            <p>Membro da <strong>Associação Moçambicana de Skate (ASM)</strong> desde 2014, participa ativamente no desenvolvimento e na supervisão de atividades para crianças. A sua paixão pelo cinema, pela fotografia e pelas artes nasceu ao produzir conteúdos audiovisuais em eventos comunitários, influenciado pelo tio, <strong>Isard Mané Pintula</strong>.</p>
+            <p>Em colaboração com artistas e curadores em Moçambique - incluindo a mentoria de <strong>Caroline Ljungström</strong>, parcerias com <strong>Ana Raquel</strong> e uma exposição de fotografia digital com <strong>Nemézio Zuber</strong> -, a sua prática une expressão criativa, reciclagem urbana e envolvimento comunitário.</p>
+            <div class="bio-meta">
+              <span class="bio-chip">Maputo, Moçambique</span>
+              <span class="bio-chip">Cinema &amp; Fotografia</span>
+              <a class="bio-chip bio-chip--ig" href="https://www.instagram.com/chongapesssa111_official/" target="_blank" rel="noopener noreferrer">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                @chongapesssa111_official
+              </a>
+            </div>
+          </div>
+
+          <ol class="bio-timeline" aria-label="Trajetória artística">
+            <li class="bio-item">
+              <span class="bio-year">2014</span>
+              <div><strong>ASM · Skate &amp; Comunidade</strong><p>Entrada na Associação Moçambicana de Skate e trabalho com crianças.</p></div>
+            </li>
+            <li class="bio-item">
+              <span class="bio-year">2015</span>
+              <div><strong>Mozarte</strong><p>Mini-curso de fotografia e encontro com a mentora Caroline Ljungström.</p></div>
+            </li>
+            <li class="bio-item">
+              <span class="bio-year">2016</span>
+              <div><strong>Tsama-lá &amp; Ensino</strong><p>Direção de <em>Photographs that Tell Stories</em>, parceria com Ana Raquel e cadeiras recicladas.</p></div>
+            </li>
+            <li class="bio-item">
+              <span class="bio-year">2017</span>
+              <div><strong>Espaço Urbano &amp; Exposição</strong><p>Restauro de espaços infantis e coletiva curada por João Roxo e Tavares Cebola.</p></div>
+            </li>
+            <li class="bio-item">
+              <span class="bio-year">2023</span>
+              <div><strong>10.ª Edição do KINANI</strong><p>Participação promovendo diversidade e expressão artística em espaço aberto.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn--dark" data-next>Assistir ao Filme</button>
+          <button type="button" class="btn btn--outline" data-prev>Página Anterior</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 11: FILME (YOUTUBE) ==================== -->
+    <section class="slide slide--dark" data-page="11" data-title="Filme">
+      <div class="slide-clean slide-clean--wide video-wrap">
+        <div class="clean-header">
+          <span class="page-kicker page-kicker--light">11 - OBRA AUDIOVISUAL</span>
+          <h2 class="hero-title hero-title--light">O Filme dos Flamingos</h2>
+          <p class="hero-sub hero-sub--light">Imigrantes do Dia - registo em vídeo na Cidade de Maxixe, Inhambane.</p>
+        </div>
+
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/s2LGxRqJrcs?rel=0"
+            title="Flamingos: Imigrantes do Dia - Chonga Pessana"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn--accent" href="https://www.youtube.com/watch?v=s2LGxRqJrcs" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+          <button type="button" class="btn btn--white" data-next>Ver Feedbacks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 12: FEEDBACKS & IMPACTO ==================== -->
+    <section class="slide slide--light" data-page="12" data-title="Feedbacks">
+      <div class="slide-clean slide-clean--wide">
+        <div class="clean-header">
+          <span class="page-kicker">12 - REPERCUSSÃO &amp; COMUNIDADE</span>
+          <h2 class="hero-title">Feedbacks</h2>
+          <p class="hero-sub">Reacções reais ao filme e à oficina de cinema no <strong>Chapa 100</strong>. Clique numa imagem para ampliar.</p>
+        </div>
+
+        <blockquote class="feedback-highlight">
+          <p>"Gostámos da ideia de cruzar os flamingos com uma reflexão sobre a convivência humana e a natureza. Força para os próximos projetos, Chonga!"</p>
+          <cite><strong>@dua.creators</strong> - comentário oficial no Instagram</cite>
+        </blockquote>
+
+        <div class="feedback-grid">
+          <button type="button" class="feedback-card" data-lightbox="assets/feedback-3.jpg" data-lightbox-alt="Feedback de @dua.creators e comunidade no post do curta Imigrantes do Dia">
+            <img src="assets/feedback-3.jpg" alt="Comentários de @dua.creators e público no curta Imigrantes do Dia" />
+            <span><strong>@dua.creators</strong> - Curta Imigrantes do Dia</span>
+          </button>
+          <button type="button" class="feedback-card" data-lightbox="assets/feedback-1.jpg" data-lightbox-alt="Cartaz e comentários da oficina de cinema no Chapa 100 em Marracuene">
+            <img src="assets/feedback-1.jpg" alt="Comentários no cartaz da oficina de cinema no Chapa 100" />
+            <span><strong>Chapa 100</strong> - Oficina &amp; Exibição</span>
+          </button>
+          <button type="button" class="feedback-card" data-lightbox="assets/feedback-2.jpg" data-lightbox-alt="Foto de grupo e reacções da comunidade após a oficina de cinema">
+            <img src="assets/feedback-2.jpg" alt="Comunidade reunida após a oficina de cinema e comentários" />
+            <span><strong>Comunidade</strong> - Sessão com crianças e jovens</span>
+          </button>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn--dark" data-next>Avançar para Montagem</button>
+          <button type="button" class="btn btn--outline" data-prev>Voltar ao Filme</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 13: MONTAGEM ==================== -->
+    <section class="slide slide--light" data-page="13" data-title="Montagem">
+      <div class="slide-clean">
+        <div class="clean-header">
+          <span class="page-kicker">13 - EXECUÇÃO DA EXPOSIÇÃO</span>
+          <h2 class="hero-title">Pronto para Montagem</h2>
+          <p class="hero-sub">Parâmetros essenciais para levar o projeto de <strong>Chonga Pessana × DUA</strong> para a galeria.</p>
+        </div>
+
+        <div class="trio-row trio-row--four">
+          <div class="mini-stat"><strong>80–140 m²</strong><span>Área mínima de sala</span></div>
+          <div class="mini-stat"><strong>≥ 3,8 m</strong><span>Pé-direito para tranças</span></div>
+          <div class="mini-stat"><strong>5.000+ lm</strong><span>Projeção panorâmica</span></div>
+          <div class="mini-stat"><strong>2700K</strong><span>Spots quentes focais</span></div>
+        </div>
+
+        <div class="checklist-clean" id="prodChecklist">
+          <label><input type="checkbox" data-check="c1" /><span>Ancoragens no teto &amp; colunas</span></label>
+          <label><input type="checkbox" data-check="c2" /><span>Escultura central finalizada</span></label>
+          <label><input type="checkbox" data-check="c3" /><span>Projeção &amp; trilha (Lemon Pinto) calibrados</span></label>
+          <label><input type="checkbox" data-check="c4" /><span>Texto de sala: Chonga Pessana × DUA</span></label>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn--dark" data-next>Ver Agradecimentos</button>
+          <button type="button" class="btn btn--outline" data-prev>Página Anterior</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 14: AGRADECIMENTOS & CRÉDITOS (FINAL) ==================== -->
+    <section class="slide slide--warm" data-page="14" data-title="Agradecimentos">
+      <div class="slide-clean slide-clean--bio">
+        <div class="clean-header">
+          <span class="page-kicker">14 - AGRADECIMENTOS &amp; CRÉDITOS</span>
+          <h2 class="hero-title">Obrigado</h2>
+          <p class="hero-sub">Uma exposição digital realizada em parceria com a <strong>DUA</strong>.</p>
+        </div>
+
+        <div class="credits-grid">
+          <div class="credits-card">
+            <span class="credits-label">Ficha Técnica</span>
+            <dl class="credits-list">
+              <div><dt>Local</dt><dd>Inhambane - Cidade de Maxixe (Ponte Cais)</dd></div>
+              <div><dt>Autor</dt><dd>Chonga Pessana</dd></div>
+              <div><dt>Director Criativo</dt><dd>Chonga Pessana</dd></div>
+              <div><dt>Edição</dt><dd>Chonga Pessana &amp; Beto</dd></div>
+              <div><dt>Música</dt><dd>Lemon Pinto (Trompete)</dd></div>
+              <div><dt>Apoio</dt><dd>Salma Vilanculos</dd></div>
+              <div><dt>Parceria</dt><dd>DUA - Exposição Digital</dd></div>
+              <div><dt>Powered by</dt><dd>Vibe</dd></div>
+            </dl>
+          </div>
+
+          <div class="credits-right">
+            <div class="thanks-card">
+              <span class="credits-label">Agradecimentos</span>
+              <p>Agradecemos profundamente a todos que contribuíram para transformar esta jornada em imagens, emoção e arte - em especial à comunidade local da <strong>Cidade de Maxixe</strong>, em Inhambane, pelo acolhimento durante as gravações.</p>
+              <p>À equipa criativa, à natureza - inspiração maior desta obra - e a todos que valorizam a cultura, o ambiente e a narrativa visual moçambicana.</p>
+              <a class="credits-link" href="https://chongapessana.vercel.app" target="_blank" rel="noopener noreferrer">chongapessana.vercel.app ↗</a>
+              <div class="social-row" aria-label="Instagram oficial">
+                <a class="social-pill" href="https://www.instagram.com/chongapesssa111_official/" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  @chongapesssa111_official
+                </a>
+                <a class="social-pill" href="https://www.instagram.com/dua.creators/" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  @dua.creators
+                </a>
+                <a class="social-pill" href="https://www.instagram.com/wehosthere/" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  @wehosthere
+                </a>
+              </div>
+            </div>
+
+            <div class="sponsors-row">
+              <a class="sponsor-card sponsor-card--dua" href="https://dua.2lados.pt/" target="_blank" rel="noopener noreferrer" aria-label="Parceria DUA 3.0">
+                <div class="sponsor-logo-wrap sponsor-logo-wrap--dua">
+                  <img src="assets/logo-dua.jpg" alt="Logótipo DUA 3.0" />
+                </div>
+                <div class="sponsor-info">
+                  <span class="sponsor-kicker">PARCERIA</span>
+                  <strong>DUA 3.0</strong>
+                  <code>dua.2lados.pt ↗</code>
+                </div>
+              </a>
+
+              <a class="sponsor-card" href="https://www.wehosthere.com" target="_blank" rel="noopener noreferrer" aria-label="Apoio WeHosThere">
+                <div class="sponsor-logo-wrap">
+                  <img src="assets/Logotipo%20de%20Nuvem%20WeHosThere.png" alt="Logotipo de Nuvem WeHosThere" />
+                </div>
+                <div class="sponsor-info">
+                  <span class="sponsor-kicker">APOIO</span>
+                  <strong>WeHosThere</strong>
+                  <code>www.wehosthere.com ↗</code>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn--accent" data-goto="1">Reiniciar na Página 1</button>
+          <button type="button" class="btn btn--outline" id="btnPrintEnd">Exportar PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pontos de Paginação -->
+    <div class="dots" id="dots" aria-label="Indicador de página"></div>
+  </main>
+
+  <!-- Barra Inferior Minimalista Flutuante -->
+  <div class="bottom-pill-bar">
+    <button id="bottomAdvanceBtn" class="bottom-pill" type="button">
+      <span class="pill-dot" aria-hidden="true"></span>
+      <span id="bottomPillText">Página 1 de 14 · Avançar para Página 2 →</span>
+    </button>
+  </div>
+
+  <!-- Lightbox para ampliar prints de feedback -->
+  <div id="lightboxModal" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <button id="lightboxClose" type="button" class="lightbox__close" aria-label="Fechar imagem">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- Modal Editor da Série em Leque -->
+  <div id="seriesEditorModal" class="editor-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="seriesEditorTitle">
+    <div class="editor-modal__backdrop" id="editorBackdrop"></div>
+    <div class="editor-modal__panel">
+      <div class="editor-modal__head">
+        <div>
+          <span class="page-kicker">EDITOR DA SÉRIE</span>
+          <h3 id="seriesEditorTitle">Gerir Imagens do Leque</h3>
+        </div>
+        <button id="closeSeriesEditor" type="button" class="icon-btn" aria-label="Fechar editor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="seriesAddForm" class="editor-form">
+        <div class="editor-form__row">
+          <input id="newImgSrc" type="text" placeholder="URL ou caminho (ex: assets/foto.jpg)" />
+          <label class="btn-upload">
+            <span>Escolher Ficheiro</span>
+            <input id="newImgFile" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <div class="editor-form__row">
+          <input id="newImgTitle" type="text" placeholder="Título curto (ex: Voo ao Entardecer)" required />
+          <input id="newImgCaption" type="text" placeholder="Legenda opcional" />
+        </div>
+        <button type="submit" class="btn btn--accent editor-submit">Adicionar à Série</button>
+      </form>
+
+      <div id="seriesEditorList" class="editor-list"></div>
+
+      <div class="editor-modal__foot">
+        <button type="button" class="btn btn--outline editor-foot-btn" id="resetSeriesBtn">Repor Padrão</button>
+        <button type="button" class="btn btn--dark editor-foot-btn" id="copySeriesCodeBtn">Copiar código (gallery-data.js)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="gallery-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

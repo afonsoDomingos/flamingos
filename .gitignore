@@ -1,0 +1,12 @@
+# Segredos / Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+node_modules/
